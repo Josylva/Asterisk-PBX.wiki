@@ -312,3 +312,189 @@ exten=>s,n(CANCEL),hangup
 exten=>s,n(CHANUNAVAIL),hangup
 
 exten=>s,n(CONGESTION),hangup
+
+## Using PJSIP
+
+SIP using the new channel driver PJSIP.
+Disable chan_sip and load chan_pjsip
+
+Edit /etc/asterisk/modules.conf and change the following lines.
+
+;noload => chan_pjsip.so
+
+noload =>chan_sip.so
+
+Go to the Linux command line and restart Asterisk
+
+#/etc/init.d/asterisk restart
+
+Save the original pjsip.conf to pjsip.conf.default
+
+Configure the new pjsip.conf
+
+[transport-udp-main]
+
+type=transport
+
+protocol=udp
+
+bind=0.0.0.0:5060
+
+[transport-udp-alternative]
+
+type=transport
+
+protocol=udp
+
+bind=0.0.0.0:5080
+
+[john]
+
+type=endpoint
+
+transport=transport-udp-main
+
+context=from-internal
+
+disallow=all
+
+allow=ulaw
+
+aors=john
+
+auth=john
+
+[john]
+
+type=auth
+
+auth_type=userpass
+
+username=john
+
+password=mark090#
+
+[john]
+
+type=aor
+
+max_contacts=2
+
+[uche]
+type=endpoint
+
+transport=transport-udp-main
+
+context=from-internal
+
+disallow=all
+
+allow=ulaw
+
+aors=uche
+
+auth=uche
+
+[uche]
+
+type=auth
+
+auth_type=userpass
+
+username=uche
+
+password=mark090#
+
+[uche]
+
+type=aor
+
+max_contacts=2
+
+[mark]
+
+type=endpoint
+
+transport=transport-udp-main
+
+context=from-internal
+
+disallow=all
+
+allow=ulaw
+
+aors=mark
+
+auth=mark
+
+[mark]
+
+type=auth
+
+auth_type=userpass
+
+username=mark
+
+password=mark090#
+
+[mark]
+
+type=aor
+
+max_contacts=2
+
+auth_type=userpass
+
+For extension.conf
+
+## Change the naming of the SIP channels in extensions.conf
+
+[globals]
+
+OPERATOR=PJSIP/uche
+
+[from-internal]
+
+exten => _4.,1,Record(${EXTEN:1}:gsm)
+
+exten => _4.,n,wait(1)
+
+exten => _4.,n,Playback(${EXTEN:1})
+
+exten => _4.,n,Hangup()
+
+include => parkedcalls
+
+
+
+exten=>5000,1,Gosub(stdexten,s,1(PJSIP/john,${EXTEN}))
+
+exten=5001,1,Gosub(stdexten,s,1(PJSIP/uche,${EXTEN}))
+
+exten=5002,1,Gosub(stdexten,s,1(PJSIP/mark,${EXTEN}))
+
+exten=5,1,Confbridge(main)
+
+exten=8,1,voicemailmain()
+
+exten => 8100,1,Answer()
+
+exten => 8100,n,MusicOnHold(default,30)
+
+
+
+;exten=>_9.,1,dial(SIP/siptrunk/${EXTEN:1},20)
+
+;exten=8,1,goto(aasiptrunk,9999,1)
+
+for PJSIP Use these commands on the cli:
+
+pjsip show endpoints
+
+pjsip show contacts
+
+pjsip show aors
+
+
+<img width="960" height="504" alt="image" src="https://github.com/user-attachments/assets/2cd7241f-4fe6-4443-a99c-fbeb4d40df85" />
+
