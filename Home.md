@@ -9,8 +9,8 @@ Windows 11 with 4GB of RAM and about 50GBs of hard disk space, softphones was in
 
 # Instruction followed
 
-Step 1: Install Ubuntu 18.04 Server in a virtual machine (you may use 32 or 64bits), for the examples I have used the 64 bit version for this training.
-you may download the image from [releases.ubuntu.com/18.04](http://releases.ubuntu.com/18.04).
+Step 1: Install Ubuntu 16.04.7 Server in a virtual machine (you may use 32 or 64bits), for the examples I have used the 64 bit version for this training.
+you may download the image from [releases.ubuntu.com/16.04.7](http://releases.ubuntu.com/16.04.7).
 
 Step 2: Download and extract
 cd /usr/src
