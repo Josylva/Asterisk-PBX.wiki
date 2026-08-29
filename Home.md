@@ -5,7 +5,7 @@ Use it as a guide to replicate the lab or as a reference for your own VoIP proje
 This lab was executed with Linux, VirtualBox and networks.
 
 computer and operating systems:
-Windows 11 with 4GB of RAM and about 50GBs of hard disk space, softphones was installed on Windows and Asterisk in the VirtualBox using Ubuntu 18.04 LTS
+Windows 11 with 4GB of RAM and about 50GBs of hard disk space, softphones was installed on Windows and Asterisk in the VirtualBox using Ubuntu 16.04.7 LTS
 
 # Instruction followed
 
